@@ -1,0 +1,100 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+hs_err_pid*
+replay_pid*
+
+# IDEs and editors
+.idea/
+.vscode/
+*.iws
+*.iml
+*.ipr
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# Local worktrees and temporary files
+.worktrees/
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+
+# Docker/local runtime data
+data/
+mysql_data/
+mysql/data/
+*.pid
+
+# Java/Spring/Maven build output
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+!Backend/mvnw
+!Backend/mvnw.cmd
+!Backend/.mvn/wrapper/maven-wrapper.properties
+!Backend/.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Node/React dependencies and build output
+node_modules/
+**/node_modules/
+build/
+**/build/
+dist/
+**/dist/
+coverage/
+**/coverage/
+.cache/
+**/.cache/
+.eslintcache
+**/.eslintcache
+.pnp
+.pnp.js
+
+# Frontend hosting/deploy caches
+.vercel/
+.netlify/
+
+# Keep lockfiles trackable for reproducible installs
+!package-lock.json
+!**/package-lock.json
+!yarn.lock
+!**/yarn.lock
+!pnpm-lock.yaml
+!**/pnpm-lock.yaml
+
+# Generated exports/reports
+*.xlsx
+*.xls
+*.csv
+
+# Local certificates and private keys
+*.pem
+*.key
+*.p12
+*.jks

@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile.dev
+    command: ["sh", "./dev-run.sh"]
+    environment:
+      SERVER_SERVLET_SESSION_COOKIE_SECURE: false
+      SERVER_SERVLET_SESSION_COOKIE_SAME_SITE: Lax
+    volumes:
+      - ./Backend:/app
+
+  frontend:
+    build:
+      context: ./FrontEnd
+      dockerfile: Dockerfile.dev
+    command: ["npm", "start"]
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+      WDS_SOCKET_PORT: "3000"
+      REACT_APP_API_BASE_URL: ${REACT_APP_API_BASE_URL:-http://localhost:9090}
+    volumes:
+      - ./FrontEnd:/app
+      - frontend_node_modules:/app/node_modules
+    ports: !override
+      - "${FRONTEND_PORT:-3000}:3000"
+
+volumes:
+  frontend_node_modules:
